@@ -1,0 +1,59 @@
+1. Mongo Deployment			
+2. Mongo Service			
+3. Backend Deployment			
+4. Backend Service			
+5. Frontend Deployment			
+6. Frontend Service				
+	
+
+Architecture 
+
+frontend-service
+      ↓
+frontend pods
+      ↓
+backend-service
+      ↓
+backend pods
+      ↓
+mongo-service
+      ↓
+mongo pod
+
+
+
+Phase 1
+--------
+Pod
+Deployment
+Service
+ConfigMap
+Secret
+
+Phase 2
+--------
+Namespaces
+Logs
+Exec
+Scaling
+Rolling Updates
+
+Phase 3
+--------
+Volumes
+PersistentVolume
+PersistentVolumeClaim
+
+Phase 4
+--------
+Ingress
+NGINX Ingress
+TLS
+
+Phase 5
+--------
+Helm
+
+Phase 6
+--------
+Production Kubernetes

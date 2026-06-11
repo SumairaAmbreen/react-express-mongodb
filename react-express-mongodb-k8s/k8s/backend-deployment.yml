@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  labels:
+    app: backend
+
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+
+  #Pod 
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend-container
+        image: todo-backend:1.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        envFrom:
+          - secretRef:
+              name: mongo-secrets
+          - configMapRef:
+              name: mongo-config
