@@ -17,7 +17,8 @@ const routes = (app) => {
         serverResponses.sendSuccess(res, messages.SUCCESSFUL, result);
       })
       .catch((e) => {
-        serverResponses.sendError(res, messages.BAD_REQUEST, e);
+        console.error("Todo save failed:", e);
+        serverResponses.sendError(res, messages.BAD_REQUEST);
       });
   });
 
@@ -27,7 +28,8 @@ const routes = (app) => {
         serverResponses.sendSuccess(res, messages.SUCCESSFUL, todos);
       })
       .catch((e) => {
-        serverResponses.sendError(res, messages.BAD_REQUEST, e);
+        console.error("Todo retrieval failed:", e);
+        serverResponses.sendError(res, messages.BAD_REQUEST);
       });
   });
 

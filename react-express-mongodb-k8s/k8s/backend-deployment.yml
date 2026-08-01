@@ -22,10 +22,14 @@ spec:
       - name: backend-container
         image: todo-backend:1.0
         imagePullPolicy: Never
+
         ports:
-        - containerPort: 5000
-        envFrom:
-          - secretRef:
-              name: mongo-secrets
-          - configMapRef:
-              name: mongo-config
+        - containerPort: 3000
+
+        env:
+          - name: MONGODB_URI
+            valueFrom:
+              secretKeyRef:
+                name: mongo-secrets
+                key: MONGODB_URI
+
